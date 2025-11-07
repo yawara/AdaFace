@@ -1,3 +1,8 @@
+import numpy as _np
+if not hasattr(_np, "bool"):
+    _np.bool = bool  # 一時的エイリアス
+
+
 from pathlib import Path
 import argparse
 import mxnet as mx
@@ -87,10 +92,12 @@ if __name__ == '__main__':
         save_rec_to_img_dir(rec_path, swap_color_channel=args.swap_color_channel)
 
     if args.make_validation_memfiles:
+        print("FOOOOO")
         # for saving memory usage during training
         # bin_files = ['agedb_30', 'cfp_fp', 'lfw', 'calfw', 'cfp_ff', 'cplfw', 'vgg2_fp']
         bin_files = list(filter(lambda x: os.path.splitext(x)[1] in ['.bin'], os.listdir(args.rec_path)))
         bin_files = [i.split('.')[0] for i in bin_files]
+        print(bin_files)
 
         for i in range(len(bin_files)):
             load_bin(rec_path/(bin_files[i]+'.bin'), rec_path/bin_files[i])

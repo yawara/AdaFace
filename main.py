@@ -1,3 +1,7 @@
+import numpy as _np
+if not hasattr(_np, "bool"):
+    _np.bool = bool  # 一時的エイリアス
+
 import torch
 import torch.nn.parallel
 import torch.utils.data
