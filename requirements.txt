@@ -1,5 +1,6 @@
 pytorch-lightning==1.8.6
-pytorch<=1.13.1
+torch>=2.3,<2.5
+torchvision>=0.18,<0.20
 tqdm
 bcolz-zipline
 prettytable
